@@ -412,6 +412,19 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+    /* Исправление отображения фотографий */
+.photo-card .missing-photo {
+  display: none !important;
+}
+
+.photo-card.is-missing .missing-photo {
+  display: grid !important;
+  flex: 1 1 auto;
+}
+
+.photo-card.is-missing img {
+  display: none !important;
+}
   </style>
 </head>
 <body>
@@ -538,7 +551,13 @@
           const fallback = document.createElement('div');
           fallback.className = 'missing-photo';
           fallback.innerHTML = '🌷<br>Положи фото в папку <b>photos</b><br>и назови его:<br>' + photo.src.split('/').pop();
-          img.addEventListener('error', () => figure.classList.add('is-missing'));
+          img.addEventListener('load', () => {
+          figure.classList.remove('is-missing');
+        });
+        
+        img.addEventListener('error', () => {
+          figure.classList.add('is-missing');
+        });
           const caption = document.createElement('figcaption');
           caption.textContent = photo.caption || 'Наш момент ♡';
           figure.append(img, fallback, caption);
