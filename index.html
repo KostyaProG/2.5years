@@ -228,48 +228,67 @@
       padding: 10px 8px 18px;
     }
     .photo-card {
-      position: relative;
+     position: relative;
+      display: flex;
+      flex-direction: column;
       min-width: 0;
+      min-height: 0;
+      height: 100%;
       margin: 0;
-      padding: 9px 9px 30px;
+      padding: 9px;
+      gap: 7px;
       background: #fff;
       border-radius: 4px;
       box-shadow: 0 8px 22px rgba(157, 104, 120, .14);
       transform: rotate(-1.5deg);
       transition: transform .25s ease;
+      }
+
+    .photo-card:nth-child(2) {
+      transform: rotate(2deg) translateY(5px);
     }
-    .photo-card:nth-child(2) { transform: rotate(2deg) translateY(5px); }
-    .photo-card:nth-child(3) { transform: rotate(-2.2deg) translateY(-3px); }
-    .photo-card:first-child { grid-row: span 2; }
+    
+    .photo-card:nth-child(3) {
+      transform: rotate(-2.2deg) translateY(-3px);
+    }
+    
+    .photo-card:first-child {
+      grid-row: span 2;
+    }
+    
     .photo-card img {
       display: block;
-      width: 100%; height: 100%;
+      flex: 1 1 0;
+      width: 100%;
+      height: auto;
       min-height: 0;
+      min-width: 0;
       object-fit: cover;
       border-radius: 2px;
       background: #f8e6eb;
     }
+    
     .photo-card figcaption {
-      position: absolute;
-      left: 8px; right: 8px; bottom: 7px;
-      overflow: hidden;
+      position: static;
+      display: block;
+      flex: 0 0 auto;
+      width: 100%;
+      padding: 0 2px 2px;
+      overflow: visible;
       color: #9c7180;
       text-align: center;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      text-overflow: clip;
+      white-space: normal;
+      overflow-wrap: anywhere;
       font-family: 'Great Vibes', cursive;
       font-size: 20px;
+      line-height: 1.2;
     }
+    
     .photo-card .missing-photo {
-      display: none;
-      height: 100%; min-height: 100px;
-      padding: 14px;
-      place-content: center;
-      text-align: center;
-      color: #bd8296;
-      background: linear-gradient(145deg, #fff0f3, #f8dce5);
-      font-size: 12px;
-      line-height: 1.5;
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
     }
     .photo-card.is-missing .missing-photo { display: grid; }
     .photo-card.is-missing img { display: none; }
@@ -362,14 +381,31 @@
       .intro { margin: 20px auto 30px; font-size: 13px; }
       .photo-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: 190px 145px;
+        grid-template-rows: 205px 180px;
         gap: 10px;
         padding: 8px 3px 15px;
       }
-      .photo-card { padding: 7px 7px 27px; }
-      .photo-card:first-child { grid-column: 1 / -1; grid-row: auto; }
-      .photo-card figcaption { bottom: 5px; font-size: 18px; }
-      .photo-card .missing-photo { min-height: 100px; font-size: 11px; }
+      
+      .photo-card {
+        padding: 7px;
+        gap: 6px;
+        height: 100%;
+      }
+      
+      .photo-card:first-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+      
+      .photo-card figcaption {
+        font-size: 18px;
+        line-height: 1.2;
+      }
+      
+      .photo-card .missing-photo {
+        min-height: 0;
+        font-size: 11px;
+      }
       .arrow-button { width: 46px; height: 46px; }
       .letter-text { min-height: 190px; padding: 19px 16px; font-size: 13px; }
     }
@@ -454,25 +490,25 @@
       { src: 'photos/photo-03.jpg', caption: 'Мой любимый человек' },
       { src: 'photos/photo-04.jpg', caption: 'Ещё один наш момент' },
       { src: 'photos/photo-05.jpg', caption: 'Прекрасная фотосессия' },
-      { src: 'photos/photo-06.jpg', caption: 'И здесь)' }
-      { src: 'photos/photo-07.jpg', caption: 'И таких моментов будет ещё больше!' }
-      { src: 'photos/photo-08.jpg', caption: 'На вайбике' }
-      { src: 'photos/photo-09.jpg', caption: 'А тут прям комфортно' }
-      { src: 'photos/photo-10.jpg', caption: 'Какая заечка)' }
-      { src: 'photos/photo-11.jpg', caption: 'Покоряем горы!' }
-      { src: 'photos/photo-12.jpg', caption: 'С тобой горы, это ГОООРЫ' }
-      { src: 'photos/photo-13.jpg', caption: 'Улыбочка' }
-      { src: 'photos/photo-14.jpg', caption: 'Валяемся с зайкой' }
-      { src: 'photos/photo-15.jpg', caption: 'Гуляем с зайкой!' }
-      { src: 'photos/photo-16.jpg', caption: 'Ты даришь радость' }
-      { src: 'photos/photo-17.jpg', caption: 'Счастливые!!!' }
-      { src: 'photos/photo-18.jpg', caption: 'Аккуратненько...)' }
-      { src: 'photos/photo-19.jpg', caption: 'ААА ЩУЧКААА!!!' }
-      { src: 'photos/photo-20.jpg', caption: 'ЫЫЫ НА САПЕ)' }
-      { src: 'photos/photo-21.jpg', caption: 'Так и хочется съесть тебя' }
-      { src: 'photos/photo-22.jpg', caption: 'Мяу' }
-      { src: 'photos/photo-23.jpg', caption: 'Созвончик' }
-      { src: 'photos/photo-24.jpg', caption: 'Мы в оронгое...' }
+      { src: 'photos/photo-06.jpg', caption: 'И здесь)' },
+      { src: 'photos/photo-07.jpg', caption: 'И таких моментов будет ещё больше!' },
+      { src: 'photos/photo-08.jpg', caption: 'На вайбике' },
+      { src: 'photos/photo-09.jpg', caption: 'А тут прям комфортно' },
+      { src: 'photos/photo-10.jpg', caption: 'Какая заечка)' },
+      { src: 'photos/photo-11.jpg', caption: 'Покоряем горы!' },
+      { src: 'photos/photo-12.jpg', caption: 'С тобой горы, это ГОООРЫ' },
+      { src: 'photos/photo-13.jpg', caption: 'Улыбочка' },
+      { src: 'photos/photo-14.jpg', caption: 'Валяемся с зайкой' },
+      { src: 'photos/photo-15.jpg', caption: 'Гуляем с зайкой!' },
+      { src: 'photos/photo-16.jpg', caption: 'Ты даришь радость' },
+      { src: 'photos/photo-17.jpg', caption: 'Счастливые!!!' },
+      { src: 'photos/photo-18.jpg', caption: 'Аккуратненько...)' },
+      { src: 'photos/photo-19.jpg', caption: 'ААА ЩУЧКААА!!!' },
+      { src: 'photos/photo-20.jpg', caption: 'ЫЫЫ НА САПЕ)' },
+      { src: 'photos/photo-21.jpg', caption: 'Так и хочется съесть тебя' },
+      { src: 'photos/photo-22.jpg', caption: 'Мяу' },
+      { src: 'photos/photo-23.jpg', caption: 'Созвончик' },
+      { src: 'photos/photo-24.jpg', caption: 'Мы в оронгое...' },
     ];
 
     const photosPerPage = 3;
